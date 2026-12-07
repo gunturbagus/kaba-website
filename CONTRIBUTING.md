@@ -1,13 +1,32 @@
 # Panduan kerja tim
 
+## Alamat web
+
+| Lingkungan | Branch | Alamat | Admin |
+|---|---|---|---|
+| Staging (uji coba) | `staging` | https://staging-kaba-website.vercel.app | tambahkan `/admin` |
+| Production (web utama) | `main` | https://kaba-website.vercel.app | tambahkan `/admin` |
+
+Untuk membuka web **tidak perlu akun Vercel**. Kata sandi admin diminta ke pemilik repo lewat chat pribadi.
+
+Anggota **tidak perlu masuk ke dashboard Vercel**. Deploy berjalan otomatis dari GitHub.
+
 ## Sekali di awal
 
+1. Buat akun GitHub, lalu kirim username ke pemilik repo.
+2. Terima undangan kolaborator (cek email atau https://github.com/gunturbagus/kaba-website/invitations).
+3. Ambil kode dan atur identitas:
+
 ```bash
-git config --global user.name "Nama Kamu"
-git config --global user.email "email-yang-terdaftar-di-github"
+git clone https://github.com/gunturbagus/kaba-website.git
+cd kaba-website
+git config user.name "Nama Kamu"
+git config user.email "email-yang-terdaftar-di-github"
 ```
 
-## Setiap tugas
+Cara menjalankan di komputer sendiri ada di [README](README.md).
+
+## Setiap tugas (deploy ke staging)
 
 ```bash
 git switch staging && git pull
@@ -16,14 +35,37 @@ git switch -c fitur/nama-tugas
 git add -A
 git commit -m "feat: penjelasan singkat"
 git push -u origin fitur/nama-tugas
-gh pr create --base staging      # atau lewat tombol di GitHub
 ```
+
+Lalu di GitHub:
+
+1. Buka **Pull requests → New pull request**, pilih **base: `staging`**, compare: branch kamu.
+2. Tunggu tes (CI) hijau dan minta satu anggota lain mereview.
+3. Klik **Merge pull request** (pilih **Create a merge commit**).
+4. Vercel otomatis men-deploy staging. Tunggu beberapa menit, lalu cek di alamat staging.
+
+## Menaikkan ke web utama (production)
+
+Lakukan hanya setelah hasil di staging sudah dicek.
+
+1. Buat Pull Request dengan **base: `main`**, compare: **`staging`**.
+2. Setelah CI hijau dan disetujui, **Create a merge commit**.
+3. Vercel otomatis men-deploy production.
+
+## Kalau deploy gagal
+
+- Lihat tanda centang atau silang di samping commit pada GitHub.
+- Tes gagal: klik **Details**, perbaiki di branch kamu, lalu push lagi.
+- Vercel gagal atau meminta otorisasi: kirim tautan Pull Request ke pemilik repo.
 
 ## Aturan
 
 - Jangan push langsung ke `main` atau `staging`.
 - Satu branch untuk satu tugas. Awali pesan commit dengan `feat:`, `fix:`, `docs:`, atau `test:`.
-- Pull Request direview satu anggota lain, dan tes (CI) harus hijau.
-- Gabungkan dengan **Create a merge commit**.
 - Ubah struktur database hanya lewat migration **baru**. Jangan `migrate:fresh` ke database online.
-- Jangan pernah commit `.env` atau kata sandi.
+- Jangan pernah commit `.env` atau kata sandi. Repo ini publik.
+
+## Khusus pemilik repo
+
+- Undang anggota: repo di GitHub, **Settings → Collaborators → Add people**.
+- Agar staging bisa dibuka tanpa login: proyek di Vercel, **Settings → Deployment Protection → Vercel Authentication**, matikan, lalu **Save**. Setelah itu semua deployment bisa dibuka siapa saja yang tahu alamatnya.
