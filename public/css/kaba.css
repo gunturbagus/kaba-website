@@ -172,3 +172,12 @@ form[data-metode="ambil"] .only-ambil, form[data-metode="kirim"] .only-kirim{dis
 form.inline{display:inline}
 .qty a,.qty button{display:grid;place-items:center;text-decoration:none}
 .qty span{min-width:40px;text-align:center;font-weight:700}
+
+/* dipakai bersama beranda dan menu */
+.btn.lg{padding:14px 22px;font-size:15px}
+.kecil{font-size:13.5px}
+.harga{display:inline-block;position:relative;background:var(--tag);color:#2a1e03;font-family:var(--display);font-weight:800;line-height:1;white-space:nowrap;padding:9px 14px 9px 24px;border-radius:6px 999px 999px 6px;font-size:18px;transition:transform .2s cubic-bezier(.2,1.5,.4,1)}
+.harga::before{content:"";position:absolute;left:9px;top:50%;width:7px;height:7px;margin-top:-3.5px;border-radius:50%;background:var(--surface)}
+.harga.besar{font-size:30px;padding:13px 22px 13px 34px}
+.harga.besar::before{left:13px;width:9px;height:9px;margin-top:-4.5px}
+@keyframes naik{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
