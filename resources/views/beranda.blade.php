@@ -51,11 +51,11 @@
             </li>
             <li>
                 <span class="no">2</span>
-                <div><h3>Kirim pesanan</h3><p>Cek isi keranjang, pilih ambil atau kirim, lalu kirim pesanan. Statusnya bisa dilihat di Riwayat Pesanan.</p></div>
+                <div><h3>Buat pesanan</h3><p>Cek isi keranjang, pilih ambil atau kirim, lalu buat pesanan. Statusnya bisa dilihat di Riwayat Pesanan.</p></div>
             </li>
             <li>
                 <span class="no">3</span>
-                <div><h3>Ambil atau terima</h3><p>Ambil di stand pada hari Minggu, atau minta dikirim untuk menu yang bisa dikirim.</p></div>
+                <div><h3>Ambil atau terima</h3><p>Ambil di stand pada hari Minggu dan bayar di sana, atau minta dikirim untuk menu yang bisa dikirim.</p></div>
             </li>
         </ol>
     </div>
