@@ -1,28 +1,15 @@
 /* Tata letak: header tetap + konten satu kolom 1120px; panel admin = sidebar + area kerja. Warna diambil dari stand KABA: hijau "Teh Klasik" dan karamel puding. */
 :root{
-  --bg:#f3f6f4; --surface:#ffffff; --ink:#15261d; --muted:#5a6b62; --line:#d9e3dd;
-  --brand:#16714a; --brand-ink:#ffffff; --brand-soft:#e2f1e9; --accent:#d9962c; --accent-soft:#fbefd9;
-  --ok:#1d7a46; --ok-soft:#dff2e6; --warn:#a86a06; --warn-soft:#fdf0d5; --info:#1f5f9e; --info-soft:#e1edf9; --bad:#a63a32; --bad-soft:#f8e3e1;
-  --display:"Bricolage Grotesque", "Trebuchet MS", system-ui, sans-serif;
-  --body:"Plus Jakarta Sans", "Segoe UI", system-ui, sans-serif;
-  --r:12px; color-scheme:light;
-}
-@media (prefers-color-scheme: dark){
-  :root:not([data-theme="light"]){
-    --bg:#0f1713; --surface:#17221c; --ink:#e6eee9; --muted:#9cafa4; --line:#29382f; --brand:#47bd85; --brand-ink:#08130d; --brand-soft:#1b3328; --accent:#efb653; --accent-soft:#3a2d16;
-    --ok:#5fcf8f; --ok-soft:#173326; --warn:#f0b54d; --warn-soft:#3a2c12; --info:#7fb5ee; --info-soft:#16283b; --bad:#ef8a80; --bad-soft:#3a1d1a;
-    color-scheme:dark;
-  }
-}
-:root[data-theme="dark"]{
-  --bg:#0f1713; --surface:#17221c; --ink:#e6eee9; --muted:#9cafa4; --line:#29382f;
-  --brand:#47bd85; --brand-ink:#08130d; --brand-soft:#1b3328; --accent:#efb653; --accent-soft:#3a2d16;
-  --ok:#5fcf8f; --ok-soft:#173326; --warn:#f0b54d; --warn-soft:#3a2c12; --info:#7fb5ee; --info-soft:#16283b; --bad:#ef8a80; --bad-soft:#3a1d1a;
-  color-scheme:dark;
+  --bg:#f1f7f3; --surface:#ffffff; --ink:#12261b; --muted:#53655b; --line:#dbe7df;
+  --brand:#0f6b45; --brand-ink:#ffffff; --brand-soft:#e4f3ea; --accent:#b36b12; --accent-soft:#fbefd9; --tag:#f6c445;
+  --ok:#1d7a46; --ok-soft:#dff2e6; --warn:#8f5a05; --warn-soft:#fdf0d5; --info:#1f5f9e; --info-soft:#e1edf9; --bad:#a63a32; --bad-soft:#f8e3e1;
+  --display:"Gabarito", "Trebuchet MS", system-ui, sans-serif;
+  --body:"Figtree", "Segoe UI", system-ui, sans-serif;
+  --r:14px; color-scheme:light;
 }
 *{box-sizing:border-box}
 html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font:15px/1.6 var(--body);-webkit-font-smoothing:antialiased}
+body{background:var(--surface);color:var(--ink);font:16px/1.6 var(--body);-webkit-font-smoothing:antialiased}
 img{max-width:100%;display:block}
 a{color:var(--brand)}
 h1,h2,h3{font-family:var(--display);line-height:1.15;text-wrap:balance;margin:0}
