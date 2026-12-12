@@ -1,62 +1,82 @@
 @extends('layouts.kaba')
 @section('title', 'Jadwal & Lokasi')
 
-@php $peta = fn ($lokasi) => 'https://www.google.com/maps/search/?api=1&query='.rawurlencode($lokasi); @endphp
+@push('head')
+<link rel="stylesheet" href="{{ asset('css/jadwal.css') }}">
+@endpush
+
+@php
+    $F = \App\Support\Format::class;
+    $peta = fn ($lokasi) => 'https://www.google.com/maps/search/?api=1&query='.rawurlencode($lokasi);
+@endphp
 
 @section('content')
-<div class="wrap">
-    <section class="blk stack" style="gap:24px">
-        <div>
-            <div class="eyebrow">Jadwal &amp; lokasi stand</div>
-            <h1>Temui kami di sini</h1>
-            <p class="muted" style="margin-top:8px;max-width:60ch">Lokasi stand bisa berubah mengikuti event. Pesan dulu dari website, lalu pilih event dan tanggal saat checkout.</p>
-        </div>
+<div class="wrap jd-halaman">
+    <div class="jd-kepala">
+        <h1>Temui kami di sini</h1>
+        <p class="muted">Lokasi stand bisa berubah mengikuti event. Pesan dulu dari website, lalu pilih tanggal dan lokasi ambil saat checkout.</p>
+    </div>
 
-        @foreach ($rutin as $e)
-            <div class="card stack" style="gap:6px;border-color:var(--brand)">
-                <span class="chip g" style="width:max-content">Jadwal rutin</span>
-                <h2>Setiap {{ \App\Support\Format::HARI_LABEL[$e->hari_rutin] ?? '' }}, {{ $e->jamLabel() }}</h2>
-                <div>{{ $e->lokasi }}</div>
-                <div class="small muted">Berikutnya: {{ $e->tanggalBerikutnya(4)->map(fn ($d) => \App\Support\Format::tanggal($d, 'j M'))->implode(' · ') }}</div>
-                <div class="row" style="margin-top:6px">
-                    <a class="btn sm" href="{{ $peta($e->lokasi) }}" target="_blank" rel="noopener">Buka di Google Maps</a>
-                    <a class="btn sm pri" href="{{ route('keranjang.index', ['event' => $e->id]) }}">Pesan untuk jadwal ini</a>
+    @foreach ($rutin as $e)
+        @php $tanggal = $e->tanggalBerikutnya(4); @endphp
+        <section class="jd-rutin" aria-labelledby="rutin-{{ $e->id }}">
+            <div class="jd-rutin-teks">
+                <h2 id="rutin-{{ $e->id }}">Setiap {{ $F::HARI_LABEL[$e->hari_rutin] ?? '' }}, {{ $e->jamLabel() }}</h2>
+                <p class="lokasi">{{ $e->lokasi }}</p>
+                @if ($e->keterangan)<p class="ket">{{ $e->keterangan }}</p>@endif
+                <div class="jd-tombol">
+                    <a class="btn putih lg" href="{{ route('keranjang.index', ['event' => $e->id]) }}">Pesan untuk jadwal ini</a>
+                    <a class="btn garis lg" href="{{ $peta($e->lokasi) }}" target="_blank" rel="noopener">Buka di Google Maps</a>
                 </div>
             </div>
-        @endforeach
-
-        <div class="stack">
-            <h2>Event mendatang</h2>
-            @if ($mendatang->isEmpty())
-                <div class="card empty">Belum ada event lain yang dijadwalkan.</div>
-            @else
-                <div class="tbl"><table>
-                    <thead><tr><th>Tanggal</th><th>Event</th><th>Lokasi</th><th>Jam</th><th></th></tr></thead>
-                    <tbody>
-                    @foreach ($mendatang as $e)
-                        <tr>
-                            <td class="tnum">{{ \App\Support\Format::tanggal($e->tanggal) }}</td>
-                            <td><b>{{ $e->nama }}</b><div class="small muted">{{ $e->keterangan }}</div></td>
-                            <td>{{ $e->lokasi }}<div><a class="small" href="{{ $peta($e->lokasi) }}" target="_blank" rel="noopener">Peta</a></div></td>
-                            <td class="num">{{ $e->jamLabel() }}</td>
-                            <td><a class="btn sm" href="{{ route('keranjang.index', ['event' => $e->id]) }}">Pesan</a></td>
-                        </tr>
+            <div class="jd-tanggal">
+                <span class="judul">Tanggal berikutnya</span>
+                <ol>
+                    @foreach ($tanggal as $d)
+                        <li class="{{ $loop->first ? 'dekat' : '' }}" style="--i:{{ $loop->index }}">
+                            <b>{{ $d->day }}</b>
+                            <span>{{ $F::tanggal($d, 'M') }}</span>
+                        </li>
                     @endforeach
-                    </tbody>
-                </table></div>
-            @endif
-        </div>
-
-        @if ($lewat->isNotEmpty())
-            <div class="stack">
-                <h3>Event yang sudah lewat</h3>
-                <div class="tbl"><table><tbody>
-                    @foreach ($lewat as $e)
-                        <tr><td class="tnum muted">{{ \App\Support\Format::tanggal($e->tanggal) }}</td><td>{{ $e->nama }}</td><td class="muted">{{ $e->lokasi }}</td></tr>
-                    @endforeach
-                </tbody></table></div>
+                </ol>
             </div>
+        </section>
+    @endforeach
+
+    <section class="jd-bagian" aria-labelledby="judul-event">
+        <h2 id="judul-event">Event mendatang</h2>
+        @if ($mendatang->isEmpty())
+            <div class="jd-kosong">
+                <p><strong>Belum ada event lain yang dijadwalkan.</strong></p>
+                <p class="muted">Stand rutin tetap buka sesuai jadwal di atas. Kabar event baru akan muncul di sini.</p>
+            </div>
+        @else
+            <ul class="jd-daftar">
+                @foreach ($mendatang as $e)
+                    <li style="--i:{{ $loop->index }}">
+                        <div class="kal"><b>{{ $e->tanggal->day }}</b><span>{{ $F::tanggal($e->tanggal, 'M') }}</span></div>
+                        <div class="isi">
+                            <strong>{{ $e->nama }}</strong>
+                            <span class="kecil muted">{{ $F::tanggal($e->tanggal, 'l') }}, {{ $e->jamLabel() }}</span>
+                            <span class="kecil">{{ $e->lokasi }}, <a href="{{ $peta($e->lokasi) }}" target="_blank" rel="noopener">lihat peta</a></span>
+                            @if ($e->keterangan)<span class="kecil muted">{{ $e->keterangan }}</span>@endif
+                        </div>
+                        <a class="btn pri" href="{{ route('keranjang.index', ['event' => $e->id]) }}">Pesan</a>
+                    </li>
+                @endforeach
+            </ul>
         @endif
     </section>
+
+    @if ($lewat->isNotEmpty())
+        <section class="jd-bagian" aria-labelledby="judul-lewat">
+            <h2 id="judul-lewat" class="kecil-judul">Event yang sudah lewat</h2>
+            <ul class="jd-lewat">
+                @foreach ($lewat as $e)
+                    <li><span class="tgl">{{ $F::tanggal($e->tanggal) }}</span><span>{{ $e->nama }}</span><span class="muted">{{ $e->lokasi }}</span></li>
+                @endforeach
+            </ul>
+        </section>
+    @endif
 </div>
 @endsection

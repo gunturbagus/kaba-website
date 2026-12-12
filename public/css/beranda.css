@@ -24,12 +24,6 @@
 .stiker::before{left:11px}
 @keyframes muncul{from{opacity:0;transform:rotate(-12deg) scale(.6)}to{opacity:1;transform:rotate(-4deg) scale(1)}}
 
-/* bagian */
-.bagian{padding:60px 0}
-.bagian.mint{background:var(--bg)}
-.bagian h2,.ajakan h2{font-size:clamp(26px,3.4vw,36px);font-weight:800;letter-spacing:-.015em}
-.kepala{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:26px}
-
 /* cara pesan */
 .langkah{list-style:none;margin:26px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
 .langkah li{display:flex;gap:16px;align-items:flex-start}
@@ -73,17 +67,6 @@
 .kutipan blockquote{margin:0;font:700 clamp(19px,2.2vw,23px)/1.4 var(--display);max-width:40ch}
 .kutipan figcaption{color:var(--muted);font-size:14.5px}
 
-/* ajakan */
-.ajakan{background:var(--brand);color:#fff;padding:56px 0}
-.ajakan-isi{display:flex;justify-content:space-between;align-items:center;gap:28px;flex-wrap:wrap}
-.ajakan p{margin-top:8px;color:#d6efe1;max-width:46ch}
-.ajakan .hero-tombol{margin-top:0}
-.btn.putih{background:#fff;border-color:#fff;color:var(--brand)}
-.btn.putih:hover{background:var(--brand-soft)}
-.btn.garis{background:transparent;border-color:rgba(255,255,255,.7);color:#fff}
-.btn.garis:hover{background:rgba(255,255,255,.12);border-color:#fff}
-.ajakan :focus-visible{outline-color:#fff}
-
 @media (max-width:900px){
   .pembuka-isi,.papan,.tentang,.ulasan{grid-template-columns:1fr}
   .pembuka-isi{gap:32px}
@@ -95,7 +78,6 @@
 }
 @media (max-width:520px){
   .pembuka{padding:28px 0 40px}
-  .bagian{padding:44px 0}
   .item{grid-template-columns:76px 1fr;gap:12px}
   .item .im{width:76px;height:76px}
   .item .harga{grid-column:2;justify-self:start}

@@ -181,3 +181,19 @@ form.inline{display:inline}
 .harga.besar{font-size:30px;padding:13px 22px 13px 34px}
 .harga.besar::before{left:13px;width:9px;height:9px;margin-top:-4.5px}
 @keyframes naik{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+
+/* bagian halaman dan ajakan, dipakai beberapa halaman */
+.bagian{padding:60px 0}
+.bagian.mint{background:var(--bg)}
+.bagian h2,.ajakan h2{font-size:clamp(26px,3.4vw,36px);font-weight:800;letter-spacing:-.015em}
+.kepala{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:26px}
+@media (max-width:520px){.bagian{padding:44px 0}}
+.ajakan{background:var(--brand);color:#fff;padding:56px 0}
+.ajakan-isi{display:flex;justify-content:space-between;align-items:center;gap:28px;flex-wrap:wrap}
+.ajakan p{margin-top:8px;color:#d6efe1;max-width:46ch}
+.ajakan .hero-tombol{margin-top:0}
+.btn.putih{background:#fff;border-color:#fff;color:var(--brand)}
+.btn.putih:hover{background:var(--brand-soft)}
+.btn.garis{background:transparent;border-color:rgba(255,255,255,.7);color:#fff}
+.btn.garis:hover{background:rgba(255,255,255,.12);border-color:#fff}
+.ajakan :focus-visible{outline-color:#fff}
