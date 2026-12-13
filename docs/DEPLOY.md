@@ -50,7 +50,53 @@ Add New Project, pilih repo, pastikan Production Branch = `main`, isi environmen
 ## 5. GitHub secrets
 
 Settings, Secrets and variables, Actions: `STAGING_DB_URL` dan `PRODUCTION_DB_URL`.
-CI memakainya untuk menjalankan migration baru.
+CI memakainya untuk menjalankan migration baru. Bila secret kosong, job `migrasi` sengaja **gagal (merah)**,
+bukan dilewati diam-diam.
+
+## 6. CI/CD: tes gagal menahan deploy
+
+Alur setelah pengaturan di bawah:
+
+1. Pull Request ke `staging` atau `main` menjalankan job `tes`. PR tidak bisa di-merge sebelum `tes` hijau.
+2. Setelah merge, Vercel membangun deployment, sementara GitHub Actions menjalankan `tes` lalu `migrasi`.
+3. **Production**: deployment baru tidak dipasang ke alamat production sampai `tes` dan `migrasi` hijau.
+   Bila salah satu gagal, web tetap memakai versi lama.
+4. **Staging**: Vercel tidak bisa menahan deployment preview, jadi staging dijaga oleh aturan PR di langkah 1.
+
+Nama job `tes` dan `migrasi` di `.github/workflows/ci.yml` dipakai oleh pengaturan ini.
+Bila namanya diganti, pengaturan di GitHub dan Vercel juga harus diganti.
+
+### Pengaturan oleh pemilik repo
+
+**A. GitHub (aturan branch)**: repo, **Settings → Rules → Rulesets → New ruleset → New branch ruleset**.
+
+| Pengaturan | Isi |
+|---|---|
+| Ruleset name | `lindungi staging dan main` |
+| Enforcement status | **Active** |
+| Target branches | **Add target → Include by pattern**: `staging`, lalu sekali lagi `main` |
+| Restrict deletions | centang |
+| Require a pull request before merging | centang, *Required approvals* = `1` |
+| Require status checks to pass | centang, centang *Require branches to be up to date before merging*, lalu **Add checks** → `tes` (sumber GitHub Actions) |
+| Block force pushes | centang |
+
+Jangan masukkan `migrasi` ke daftar check di sini: job itu hanya berjalan setelah merge, sehingga PR akan menunggu selamanya.
+Klik **Create**.
+
+**B. Vercel (menahan production)**: proyek di Vercel.
+
+1. **Settings → Environments → Production**: pastikan penempelan domain otomatis ke production
+   (*auto-assign custom production domains*) **aktif**.
+2. **Settings → Build and Deployment → Deployment Checks → Add Checks**, pilih **GitHub**,
+   lalu pilih check `tes` dan `migrasi`. Simpan.
+3. Pada deploy production berikutnya, halaman deployment menampilkan status Deployment Checks.
+   Deployment baru dipasang ke https://kaba-website.vercel.app setelah semua check hijau.
+
+Dalam keadaan darurat (mis. GitHub Actions sedang gangguan), pemilik bisa menekan **Force Promote**
+di halaman deployment. Pakai hanya bila yakin kodenya aman.
+
+**C. Secret**: pastikan `STAGING_DB_URL` dan `PRODUCTION_DB_URL` terisi (langkah 5).
+Setelah merge ke `staging`, buka tab **Actions** dan pastikan job `migrasi` hijau.
 
 ## Batasan yang perlu dicek di staging
 

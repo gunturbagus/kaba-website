@@ -55,7 +55,8 @@ Lakukan hanya setelah hasil di staging sudah dicek.
 ## Kalau deploy gagal
 
 - Lihat tanda centang atau silang di samping commit pada GitHub.
-- Tes gagal: klik **Details**, perbaiki di branch kamu, lalu push lagi.
+- Tes gagal: klik **Details**, perbaiki di branch kamu, lalu push lagi. PR tidak bisa di-merge selama tes merah.
+- Job `migrasi` merah: migration gagal atau secret database kosong. Production tidak diperbarui sampai ini hijau.
 - Vercel gagal atau meminta otorisasi: kirim tautan Pull Request ke pemilik repo.
 
 ## Aturan
@@ -68,4 +69,5 @@ Lakukan hanya setelah hasil di staging sudah dicek.
 ## Khusus pemilik repo
 
 - Undang anggota: repo di GitHub, **Settings → Collaborators → Add people**.
+- Aturan branch dan penahan deploy (tes gagal menahan deploy): ikuti [DEPLOY.md bagian 6](docs/DEPLOY.md#6-cicd-tes-gagal-menahan-deploy).
 - Agar staging bisa dibuka tanpa login: proyek di Vercel, **Settings → Deployment Protection → Vercel Authentication**, matikan, lalu **Save**. Setelah itu semua deployment bisa dibuka siapa saja yang tahu alamatnya.
