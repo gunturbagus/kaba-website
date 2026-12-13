@@ -58,6 +58,7 @@ Lakukan hanya setelah hasil di staging sudah dicek.
 - Tes gagal: klik **Details**, perbaiki di branch kamu, lalu push lagi. PR tidak bisa di-merge selama tes merah.
 - Job `migrasi` merah: migration gagal atau secret database kosong. Production tidak diperbarui sampai ini hijau.
 - Vercel gagal atau meminta otorisasi: kirim tautan Pull Request ke pemilik repo.
+- Fitur yang sudah tayang ternyata rusak: lihat [panduan rollback](docs/ROLLBACK.md).
 
 ## Aturan
 

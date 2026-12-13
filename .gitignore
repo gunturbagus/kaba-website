@@ -3,6 +3,9 @@
 .env
 .env.backup
 .env.production
+# cadangan database berisi data pribadi: simpan di luar repo (docs/ROLLBACK.md)
+*.dump
+/cadangan/
 .env.*
 !.env.example
 /database/*.sqlite
