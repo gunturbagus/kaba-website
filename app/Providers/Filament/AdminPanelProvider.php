@@ -9,7 +9,6 @@ use Filament\Http\Middleware\DispatchServingFilamentEvent;
 use Filament\Pages\Dashboard;
 use Filament\Panel;
 use Filament\PanelProvider;
-use Filament\Support\Colors\Color;
 use Filament\Widgets\AccountWidget;
 use Filament\View\PanelsRenderHook;
 use Illuminate\Cookie\Middleware\AddQueuedCookiesToResponse;
@@ -29,7 +28,19 @@ class AdminPanelProvider extends PanelProvider
             ->path('admin')
             ->login()
             ->brandName('kaba')
-            ->colors(['primary' => Color::Emerald])
+            ->colors(['primary' => [
+                50 => '#f1f7f3',
+                100 => '#e4f3ea',
+                200 => '#c5e3d2',
+                300 => '#97ccb0',
+                400 => '#17845a',
+                500 => '#137750',
+                600 => '#0f6b45',
+                700 => '#0a4a30',
+                800 => '#083b27',
+                900 => '#062d1e',
+                950 => '#031a11',
+            ]])
             ->font('Plus Jakarta Sans')
             ->darkMode(false)
             ->topNavigation()
