@@ -7,6 +7,7 @@ use App\Filament\Resources\Orders\Pages\EditOrder;
 use App\Filament\Resources\Orders\Pages\ListOrders;
 use App\Models\Order;
 use App\Models\Product;
+use App\Models\User;
 use App\Support\Format;
 use BackedEnum;
 use Filament\Actions\Action;
@@ -51,7 +52,14 @@ class OrderResource extends Resource
                 ->columns(2)
                 ->columnSpanFull()
                 ->schema([
-                    Select::make('user_id')->label('Pelanggan')->relationship('user', 'name')->searchable()->preload()->required(),
+                    Select::make('user_id')->label('Pelanggan')->relationship('user', 'name')->searchable()->preload()->required()
+                        ->helperText('Pembeli belum terdaftar? Tekan tombol + untuk mengetik namanya.')
+                        ->createOptionForm([
+                            TextInput::make('name')->label('Nama pembeli')->required()->maxLength(255),
+                            TextInput::make('no_wa')->label('Nomor WhatsApp (opsional)')->tel()->maxLength(20)->regex('/^[0-9+\-\s]{9,20}$/'),
+                        ])
+                        ->createOptionUsing(fn (array $data): int => User::catatPelanggan($data['name'], $data['no_wa'] ?? null)->getKey())
+                        ->createOptionAction(fn (Action $action) => $action->modalHeading('Pembeli baru')),
                     Select::make('status')->options(Format::STATUS_PESANAN)->default('menunggu')->required(),
                     Select::make('metode_serah')->label('Metode serah')->options(Format::METODE)->default('ambil')->live()->required(),
                     DatePicker::make('tanggal_serah')->label('Tanggal ambil / kirim')->required(),
@@ -136,6 +144,7 @@ class OrderResource extends Resource
                 ActionGroup::make([
                     Action::make('whatsapp')
                         ->label('Chat WhatsApp pelanggan')
+                        ->visible(fn (Order $record) => filled($record->user?->no_wa))
                         ->icon('heroicon-o-chat-bubble-left-right')
                         ->url(fn (Order $record) => Format::waLink(
                             $record->user?->no_wa,
