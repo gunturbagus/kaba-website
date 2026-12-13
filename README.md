@@ -21,4 +21,4 @@ Akun contoh (hanya lokal): `admin@kaba.id` / `admin123`, `budi@contoh.id` / `bud
 
 Tes: `r php artisan test`
 
-Panduan lain: [kerja tim](CONTRIBUTING.md) dan [deploy](docs/DEPLOY.md).
+Panduan lain: [kerja tim](CONTRIBUTING.md), [deploy](docs/DEPLOY.md), dan [rollback serta cadangan database](docs/ROLLBACK.md).
