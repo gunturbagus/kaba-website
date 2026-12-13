@@ -2,7 +2,7 @@
 @section('title', 'Tentang')
 
 @push('head')
-<link rel="stylesheet" href="{{ asset('css/tentang.css') }}">
+<link rel="stylesheet" href="{{ \App\Support\Aset::url('css/tentang.css') }}">
 @endpush
 
 @section('content')

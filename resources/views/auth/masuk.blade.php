@@ -2,7 +2,7 @@
 @section('title', 'Masuk')
 
 @push('head')
-<link rel="stylesheet" href="{{ asset('css/auth.css') }}">
+<link rel="stylesheet" href="{{ \App\Support\Aset::url('css/auth.css') }}">
 @endpush
 
 @section('content')

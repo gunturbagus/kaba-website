@@ -2,7 +2,7 @@
 @section('title', $p->nama)
 
 @push('head')
-<link rel="stylesheet" href="{{ asset('css/menu.css') }}">
+<link rel="stylesheet" href="{{ \App\Support\Aset::url('css/menu.css') }}">
 @endpush
 
 @section('content')

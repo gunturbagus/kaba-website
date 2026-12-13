@@ -1,6 +1,28 @@
 :{$PORT:80} {
 	root * /app/public
 	encode zstd gzip
+
+	# Cache file statis. s-maxage untuk CDN Vercel (dibuang sebelum sampai ke browser),
+	# max-age untuk browser. Cache CDN Vercel terpisah per deployment, jadi deploy baru selalu mulai bersih.
+	# Halaman yang dibuat Laravel (HTML) tidak terkena aturan ini.
+
+	# Isi tidak pernah berubah untuk alamat yang sama: file bervesi (?v=..., dari Filament dan App\Support\Aset)
+	# dan font Filament (nama filenya memuat hash). Simpan setahun.
+	@statis_tetap {
+		file
+		path *.css *.js *.woff *.woff2 *.ttf *.svg *.png *.jpg *.jpeg *.webp *.gif *.ico
+		expression `{query.v} != "" || {path}.startsWith("/fonts/")`
+	}
+	header @statis_tetap Cache-Control "public, max-age=31536000, s-maxage=31536000, immutable"
+
+	# File statis lain tanpa versi (mis. favicon.ico): browser 1 jam, CDN sampai deploy berikutnya.
+	@statis_lain {
+		file
+		path *.css *.js *.woff *.woff2 *.ttf *.svg *.png *.jpg *.jpeg *.webp *.gif *.ico *.txt
+		not expression `{query.v} != "" || {path}.startsWith("/fonts/")`
+	}
+	header @statis_lain Cache-Control "public, max-age=3600, s-maxage=31536000"
+
 	php_server {
 		try_files {path} index.php
 	}

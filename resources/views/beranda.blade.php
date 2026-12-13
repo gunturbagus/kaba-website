@@ -1,7 +1,7 @@
 @extends('layouts.kaba')
 
 @push('head')
-<link rel="stylesheet" href="{{ asset('css/beranda.css') }}">
+<link rel="stylesheet" href="{{ \App\Support\Aset::url('css/beranda.css') }}">
 @endpush
 
 @section('content')
