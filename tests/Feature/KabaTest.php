@@ -2,9 +2,14 @@
 
 namespace Tests\Feature;
 
+use App\Filament\Pages\PesananStand;
+use App\Filament\Resources\Orders\Pages\CreateOrder;
+use App\Models\Product;
 use App\Models\User;
+use Filament\Actions\Testing\TestAction;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Storage;
+use Livewire\Livewire;
 use Tests\TestCase;
 
 class KabaTest extends TestCase
@@ -44,6 +49,29 @@ class KabaTest extends TestCase
         foreach (['', '/pesanan-stand', '/rekapitulasi', '/orders', '/products', '/subscriptions', '/events', '/feedbacks/feedback'] as $url) {
             $this->actingAs($admin)->get('/admin'.$url)->assertOk();
         }
+    }
+
+    public function test_admin_mencatat_pembeli_tanpa_akun(): void
+    {
+        $this->actingAs(User::where('role', 'admin')->first());
+        $produk = Product::aktif()->first();
+
+        Livewire::test(PesananStand::class)
+            ->call('tambah', $produk->id)
+            ->call('simpanManual')
+            ->assertHasErrors('pelangganId')
+            ->set('namaBaru', 'Bu Ani')
+            ->call('simpanManual')
+            ->assertHasNoErrors();
+
+        $pembeli = User::where('name', 'Bu Ani')->sole();
+        $this->assertSame(1, $pembeli->orders()->count());
+        $this->assertSame($pembeli->id, User::catatPelanggan(' bu ani ')->id);
+
+        Livewire::test(CreateOrder::class)
+            ->callAction(TestAction::make('createOption')->schemaComponent('user_id'), ['name' => 'Pak Dedi'])
+            ->assertHasNoActionErrors()
+            ->assertSchemaStateSet(['user_id' => User::where('name', 'Pak Dedi')->value('id')]);
     }
 
     public function test_cron_butuh_rahasia(): void

@@ -8,6 +8,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
+use Illuminate\Support\Str;
 
 class User extends Authenticatable implements FilamentUser
 {
@@ -34,6 +35,31 @@ class User extends Authenticatable implements FilamentUser
     public function isAdmin(): bool
     {
         return $this->role === 'admin';
+    }
+
+    /**
+     * Pelanggan yang dicatat admin (penjualan di luar web). Tidak punya akun untuk login:
+     * email dan kata sandinya acak. Nama yang sama memakai catatan yang sudah ada.
+     */
+    public static function catatPelanggan(string $nama, ?string $noWa = null): self
+    {
+        $nama = trim($nama);
+        $noWa = trim((string) $noWa) ?: null;
+
+        $user = self::where('email', 'like', '%@tanpa-akun.invalid')
+            ->whereRaw('lower(name) = ?', [mb_strtolower($nama)])
+            ->first()
+            ?? new self([
+                'name' => $nama,
+                'email' => 'manual-'.Str::lower((string) Str::ulid()).'@tanpa-akun.invalid',
+                'password' => Str::random(40),
+                'role' => 'pelanggan',
+            ]);
+
+        $user->no_wa = $noWa ?? $user->no_wa;
+        $user->save();
+
+        return $user;
     }
 
     public function orders(): HasMany

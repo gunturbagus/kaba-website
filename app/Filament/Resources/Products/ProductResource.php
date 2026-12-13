@@ -76,7 +76,7 @@ class ProductResource extends Resource
                         ->relationship()
                         ->hiddenLabel()
                         ->schema([
-                            FileUpload::make('foto_url')->label('Foto')->image()->disk('public')->directory('produk')->required(),
+                            FileUpload::make('foto_url')->fetchFileInformation(false)->label('Foto')->image()->disk('public')->directory('produk')->required(),
                             Toggle::make('is_utama')->label('Foto utama'),
                         ])
                         ->orderColumn('urutan')
@@ -92,7 +92,7 @@ class ProductResource extends Resource
         return $table
             ->modifyQueryUsing(fn (Builder $query) => $query->with('photos'))
             ->columns([
-                ImageColumn::make('foto')
+                ImageColumn::make('foto')->checkFileExistence(false)
                     ->label('Foto')
                     ->state(fn (Product $record) => $record->fotoUtamaPath())
                     ->disk('public')

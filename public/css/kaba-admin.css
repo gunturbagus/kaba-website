@@ -1,5 +1,5 @@
 /*
- * Tema panel admin KABA (opsi D): latar krem, garis hijau, sudut membulat.
+ * Tema panel admin KABA (opsi D): latar hijau pucat, garis hijau, sudut membulat.
  * Dimuat lewat renderHook di AdminPanelProvider, tanpa npm.
  * Kalau ada bagian yang belum berubah, klik kanan > Inspect di browser
  * untuk melihat nama class "fi-..." bagian itu, lalu tambahkan di sini.
@@ -7,22 +7,22 @@
 @import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&display=swap');
 
 :root {
-    --kb-hijau: #17603e;
-    --kb-hijau-tua: #0e3f28;
-    --kb-hijau-muda: #dcebe2;
-    --kb-krem: #f5f2e6;
-    --kb-kartu: #fffdf7;
-    --kb-garis-lembut: #e3dcc5;
-    --kb-teks: #1a2a20;
-    --kb-muted: #5d6b60;
-    --kb-karamel: #fbe3c0;
-    --kb-karamel-teks: #7a4a05;
-    --kb-merah: #d9382f;
+    --kb-hijau: #0f6b45;
+    --kb-hijau-tua: #0a4a30;
+    --kb-hijau-muda: #e4f3ea;
+    --kb-krem: #f1f7f3;
+    --kb-kartu: #ffffff;
+    --kb-garis-lembut: #dbe7df;
+    --kb-teks: #12261b;
+    --kb-muted: #53655b;
+    --kb-karamel: #fdf0d5;
+    --kb-karamel-teks: #8f5a05;
+    --kb-merah: #a63a32;
 
     /* warna utama Filament (tombol, link, menu aktif) */
-    --primary-500: #1e7a50;
-    --primary-600: #17603e;
-    --primary-700: #0e3f28;
+    --primary-500: #17845a;
+    --primary-600: #0f6b45;
+    --primary-700: #0a4a30;
 }
 
 /* ---------- seluruh panel ---------- */
@@ -262,7 +262,7 @@
     border-radius: 999px;
     border: 0;
     background: transparent;
-    color: #3d4a41;
+    color: var(--kb-muted);
     cursor: pointer;
     font: inherit;
 }
@@ -276,11 +276,11 @@
     flex-direction: column;
     gap: 6px;
 }
-.kb-order-selesai { border-color: #c9c3ad; }
+.kb-order-selesai { border-color: #c3d5ca; }
 .kb-status { border-radius: 999px; padding: 2px 10px; font-size: 12px; font-weight: 600; white-space: nowrap; }
 .kb-status-menunggu { background: var(--kb-karamel); color: var(--kb-karamel-teks); }
 .kb-status-dikonfirmasi { background: var(--kb-hijau-muda); color: var(--kb-hijau); }
-.kb-status-selesai { background: #ece9dd; color: var(--kb-muted); }
+.kb-status-selesai { background: #e9efeb; color: var(--kb-muted); }
 
 .kb-btn,
 .kb-btn-garis {
@@ -298,7 +298,7 @@
 
 .kb-ringkas,
 .kb-draft {
-    background: #eef3ec;
+    background: #e4f3ea;
     border-radius: 20px;
     padding: 14px;
     display: flex;
@@ -319,6 +319,7 @@
 .kb-qty span { min-width: 22px; text-align: center; font-weight: 700; }
 .kb-field { display: grid; gap: 4px; font-weight: 600; font-size: 13px; }
 .kb-field select,
+.kb-field input,
 .kb-field textarea {
     border: 1.5px solid var(--kb-hijau);
     border-radius: 12px;
@@ -327,4 +328,4 @@
     background: #fff;
 }
 
-:focus-visible { outline: 3px solid #d9962c; outline-offset: 2px; }
+:focus-visible { outline: 3px solid #b36b12; outline-offset: 2px; }

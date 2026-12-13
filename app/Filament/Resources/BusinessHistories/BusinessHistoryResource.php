@@ -46,7 +46,7 @@ class BusinessHistoryResource extends Resource
                     TextInput::make('urutan')->numeric()->minValue(1)->default(fn () => BusinessHistory::max('urutan') + 1)->required(),
                     TextInput::make('judul')->required()->columnSpanFull(),
                     Textarea::make('deskripsi')->label('Cerita singkat')->rows(3)->columnSpanFull(),
-                    FileUpload::make('foto_url')->label('Foto (opsional)')->image()->disk('public')->directory('sejarah')->columnSpanFull(),
+                    FileUpload::make('foto_url')->fetchFileInformation(false)->label('Foto (opsional)')->image()->disk('public')->directory('sejarah')->columnSpanFull(),
                 ]),
         ]);
     }

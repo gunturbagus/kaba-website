@@ -1,7 +1,7 @@
 @php
     $r = $this->rekap();
-    $hijau = '#16714a';
-    $karamel = '#d9962c';
+    $hijau = '#0f6b45';
+    $karamel = '#b36b12';
     $kartu = 'padding:14px 16px;border-radius:12px;border:1px solid rgba(127,127,127,.25);';
     $th = 'text-align:left;padding:8px 10px;font-size:12px;text-transform:uppercase;letter-spacing:.04em;opacity:.7;border-bottom:1px solid rgba(127,127,127,.25);';
     $td = 'padding:8px 10px;border-bottom:1px solid rgba(127,127,127,.15);';

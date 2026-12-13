@@ -123,7 +123,7 @@
 
         @if ($draft->isNotEmpty())
             <div class="kb-draft">
-                <span class="kb-bold">Pesanan manual (dari WhatsApp)</span>
+                <span class="kb-bold">Pesanan manual</span>
                 @foreach ($draft as $d)
                     <div class="kb-baris">
                         <span>{{ $d['produk']->nama }}</span>
@@ -143,6 +143,9 @@
                     </select>
                 </label>
                 @error('pelangganId')<span class="kb-error">{{ $message }}</span>@enderror
+                <label class="kb-field">Atau nama pembeli baru<input type="text" wire:model="namaBaru" maxlength="255"></label>
+                <label class="kb-field">Nomor WhatsApp pembeli baru (opsional)<input type="tel" wire:model="waBaru" maxlength="20"></label>
+                @error('waBaru')<span class="kb-error">{{ $message }}</span>@enderror
                 @if ($this->mode === 'kirim')
                     <label class="kb-field">Alamat pengiriman<textarea wire:model="alamat" rows="2"></textarea></label>
                     @error('alamat')<span class="kb-error">{{ $message }}</span>@enderror

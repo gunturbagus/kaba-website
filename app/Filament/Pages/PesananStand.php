@@ -46,6 +46,10 @@ class PesananStand extends Page
 
     public ?string $pelangganId = null;
 
+    public string $namaBaru = '';
+
+    public string $waBaru = '';
+
     public string $alamat = '';
 
     public function mount(): void
@@ -223,17 +227,20 @@ class PesananStand extends Page
 
     public function batalDraft(): void
     {
-        $this->reset(['draft', 'pelangganId', 'alamat']);
+        $this->reset(['draft', 'pelangganId', 'namaBaru', 'waBaru', 'alamat']);
     }
 
     public function simpanManual(): void
     {
         $this->validate([
-            'pelangganId' => ['required', 'exists:users,id'],
+            'pelangganId' => ['required_without:namaBaru', 'nullable', 'exists:users,id'],
+            'namaBaru' => ['nullable', 'string', 'max:255'],
+            'waBaru' => ['nullable', 'regex:/^[0-9+\-\s]{9,20}$/'],
             'draft' => ['required', 'array', 'min:1'],
             'alamat' => $this->mode === 'kirim' ? ['required', 'string', 'min:10'] : ['nullable'],
         ], [
-            'pelangganId.required' => 'Pilih pelanggan.',
+            'pelangganId.required_without' => 'Pilih pelanggan atau ketik nama pembeli baru.',
+            'waBaru.regex' => 'Nomor WhatsApp hanya boleh berisi angka, minimal 9 digit.',
             'draft.required' => 'Tambahkan minimal satu menu dengan tombol +.',
             'alamat.required' => 'Isi alamat pengiriman.',
             'alamat.min' => 'Alamat terlalu singkat.',
@@ -259,13 +266,15 @@ class PesananStand extends Page
 
         $order = DB::transaction(function () use ($produk, $eventId, $tanggal) {
             $o = Order::create([
-                'user_id' => $this->pelangganId,
+                'user_id' => trim($this->namaBaru) !== ''
+                    ? User::catatPelanggan($this->namaBaru, $this->waBaru)->id
+                    : $this->pelangganId,
                 'event_id' => $this->mode === 'ambil' ? $eventId : null,
                 'metode_serah' => $this->mode,
                 'tanggal_serah' => $this->mode === 'ambil' ? $tanggal : today()->addDay()->toDateString(),
                 'alamat_pengiriman' => $this->mode === 'kirim' ? $this->alamat : null,
                 'status' => 'dikonfirmasi',
-                'catatan' => 'Dicatat admin dari WhatsApp',
+                'catatan' => 'Dicatat admin',
             ]);
             foreach ($this->draft as $id => $qty) {
                 $o->items()->create(['product_id' => $id, 'qty' => $qty, 'harga_satuan' => $produk[$id]->harga]);
