@@ -79,7 +79,8 @@
     document.querySelectorAll('[data-step]').forEach(function (b) {
         b.addEventListener('click', function () {
             var i = document.getElementById(b.dataset.target);
-            i.value = Math.max(1, Math.min(99, (parseInt(i.value, 10) || 1) + parseInt(b.dataset.step, 10)));
+            var min = i.min === '' ? 1 : Number(i.min), max = Number(i.max) || 99;
+            i.value = Math.max(min, Math.min(max, (parseInt(i.value, 10) || 0) + parseInt(b.dataset.step, 10)));
         });
     });
 </script>

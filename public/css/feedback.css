@@ -1,0 +1,52 @@
+/* Feedback. */
+.fb-halaman{padding-top:40px;padding-bottom:72px}
+.fb-halaman h2{font-size:22px;font-weight:800;margin:0}
+.fb-kepala{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:start}
+.fb-kepala h1{font-size:clamp(30px,4.4vw,46px);font-weight:800;letter-spacing:-.02em;line-height:1.1;animation:naik .7s cubic-bezier(.2,.7,.2,1) both}
+.fb-kepala p{margin-top:12px;font-size:17px;max-width:46ch}
+
+/* ringkasan rating */
+.fb-skor{padding:24px;border-radius:24px;background:var(--bg);animation:naik .7s .1s cubic-bezier(.2,.7,.2,1) both}
+.angka-baris{display:flex;gap:16px;align-items:center}
+.angka-baris .angka{font:800 60px/1 var(--display);color:var(--brand);letter-spacing:-.03em}
+.angka-baris>span:last-child{display:grid}
+.angka-baris .stars{font-size:20px}
+.fb-skor ul{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:7px}
+.fb-skor li{display:grid;grid-template-columns:36px 1fr 24px;gap:10px;align-items:center;font-size:13.5px;font-weight:600;color:var(--muted)}
+.batang{height:9px;border-radius:99px;background:var(--line);overflow:hidden}
+.batang i{display:block;height:100%;border-radius:99px;background:var(--tag);transform-origin:left;animation:isi .8s .35s cubic-bezier(.2,.7,.2,1) both}
+@keyframes isi{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+
+/* formulir */
+.fb-form{display:grid;gap:18px;max-width:640px;margin-top:40px;padding:28px;border:1px solid var(--line);border-radius:24px}
+.fb-form fieldset{border:0;margin:0;padding:0}
+.fb-form legend{font-weight:700;font-size:13px;padding:0;margin-bottom:4px}
+.fb-form select,.fb-form textarea{padding:12px 14px;font-weight:500}
+.fb-form .btn{justify-self:start}
+.bintang{display:inline-flex;flex-direction:row-reverse;gap:2px}
+.bintang input{position:absolute;opacity:0;width:1px;height:1px}
+.bintang label{font-size:40px;line-height:1.1;padding:0 3px;color:var(--line);cursor:pointer;transition:color .12s,transform .15s cubic-bezier(.2,1.5,.4,1)}
+.bintang input:checked~label{color:#f0a91f}
+.bintang label:hover,.bintang label:hover~label{color:#f6c445}
+.bintang label:hover{transform:scale(1.18)}
+.bintang input:focus-visible+label{outline:3px solid var(--accent);border-radius:8px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.fb-ajak{display:flex;gap:16px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-top:40px;padding:24px;border-radius:22px;background:var(--brand-soft);font-weight:600}
+
+/* ulasan */
+.fb-ulasan{margin-top:56px}
+.fb-ulasan h2{margin-bottom:8px}
+.fb-kolom{columns:2;column-gap:48px}
+.fb-kolom figure{break-inside:avoid;margin:0;padding:22px 0;border-bottom:1px solid var(--line);display:grid;gap:8px}
+.fb-kolom blockquote{margin:0;font:700 19px/1.45 var(--display);overflow-wrap:anywhere}
+.fb-kolom figcaption{color:var(--muted);font-size:14.5px}
+
+@media (max-width:820px){
+  .fb-kepala{grid-template-columns:1fr;gap:28px}
+  .fb-kolom{columns:1}
+}
+@media (max-width:560px){.fb-form{padding:20px 16px}.fb-form .btn{justify-self:stretch}}
+@media (prefers-reduced-motion:reduce){
+  .fb-kepala h1,.fb-skor,.batang i{animation:none}
+  .bintang label:hover{transform:none}
+}
