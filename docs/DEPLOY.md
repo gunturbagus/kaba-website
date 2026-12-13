@@ -98,6 +98,33 @@ di halaman deployment. Pakai hanya bila yakin kodenya aman.
 **C. Secret**: pastikan `STAGING_DB_URL` dan `PRODUCTION_DB_URL` terisi (langkah 5).
 Setelah merge ke `staging`, buka tab **Actions** dan pastikan job `migrasi` hijau.
 
+## 7. Verifikasi dua langkah (MFA) admin
+
+Panel admin mewajibkan aplikasi authenticator (mis. Google Authenticator, Microsoft Authenticator, atau 2FAS).
+Admin hanya bisa masuk lewat `/admin/login`. Halaman `/masuk` menolak akun admin.
+
+**Pertama kali** (staging dan production terpisah, karena databasenya berbeda):
+
+1. Masuk di `/admin/login` dengan email dan kata sandi.
+2. Panel langsung meminta pemasangan authenticator: pindai kode QR, lalu ketik 6 angka dari aplikasi.
+3. Simpan **8 kode cadangan** yang ditampilkan di tempat aman (pengelola kata sandi atau kertas). Tiap kode hanya bisa dipakai sekali.
+
+Masuk berikutnya: email, kata sandi, lalu 6 angka dari aplikasi. Bila HP tidak ada, pilih **pakai kode cadangan**.
+Kode cadangan baru bisa dibuat di menu profil (`/admin/profile`).
+
+Rahasia authenticator dan kode cadangan disimpan terenkripsi dengan `APP_KEY`.
+Bila `APP_KEY` diganti, semua admin harus memasang ulang authenticator (lihat di bawah).
+
+**Darurat: admin kehilangan HP dan kode cadangan.** Hanya pemilik repo, dari komputernya sendiri, dengan file env
+dari [bagian 3](#3-isi-database-pertama-kali-dari-komputer-sendiri). Ganti alamat email dengan email admin tersebut:
+
+```bash
+docker run --rm --network host --env-file .env.production -v "$PWD":/app -w /app kaba-php \
+  php artisan tinker --execute "App\Models\User::where('email', 'EMAIL-ADMIN')->where('role', 'admin')->update(['app_authentication_secret' => null, 'app_authentication_recovery_codes' => null]);"
+```
+
+Setelah itu, admin masuk lagi di `/admin/login` dan memasang authenticator baru.
+
 ## Batasan yang perlu dicek di staging
 
 - Unggah foto admin: ukuran maksimal sekitar 4 MB di Vercel. Karena file sementara disimpan di server,

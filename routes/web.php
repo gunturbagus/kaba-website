@@ -33,7 +33,7 @@ Route::get('/langganan', [LanggananController::class, 'index'])->name('langganan
 // Autentikasi pelanggan (admin login lewat /admin)
 Route::middleware('guest')->group(function () {
     Route::get('/masuk', [AuthController::class, 'formMasuk'])->name('login');
-    Route::post('/masuk', [AuthController::class, 'masuk']);
+    Route::post('/masuk', [AuthController::class, 'masuk'])->middleware('throttle:10,1');
     Route::get('/daftar', [AuthController::class, 'formDaftar'])->name('register');
     Route::post('/daftar', [AuthController::class, 'daftar']);
 });
