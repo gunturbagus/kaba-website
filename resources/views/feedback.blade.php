@@ -2,7 +2,7 @@
 @section('title', 'Feedback')
 
 @push('head')
-<link rel="stylesheet" href="{{ asset('css/feedback.css') }}">
+<link rel="stylesheet" href="{{ \App\Support\Aset::url('css/feedback.css') }}">
 @endpush
 
 @section('content')

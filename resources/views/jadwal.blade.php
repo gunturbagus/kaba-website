@@ -2,7 +2,7 @@
 @section('title', 'Jadwal & Lokasi')
 
 @push('head')
-<link rel="stylesheet" href="{{ asset('css/jadwal.css') }}">
+<link rel="stylesheet" href="{{ \App\Support\Aset::url('css/jadwal.css') }}">
 @endpush
 
 @php

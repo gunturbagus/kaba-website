@@ -2,7 +2,7 @@
 @section('title', 'Keranjang')
 
 @push('head')
-<link rel="stylesheet" href="{{ asset('css/keranjang.css') }}">
+<link rel="stylesheet" href="{{ \App\Support\Aset::url('css/keranjang.css') }}">
 @endpush
 
 @php

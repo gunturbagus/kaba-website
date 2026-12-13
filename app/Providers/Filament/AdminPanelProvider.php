@@ -2,6 +2,7 @@
 
 namespace App\Providers\Filament;
 
+use App\Support\Aset;
 use Filament\Auth\MultiFactor\App\AppAuthentication;
 use Filament\Http\Middleware\Authenticate;
 use Filament\Http\Middleware\AuthenticateSession;
@@ -55,7 +56,7 @@ class AdminPanelProvider extends PanelProvider
             ->topNavigation()
             ->renderHook(
                 PanelsRenderHook::HEAD_END,
-                fn (): string => '<link rel="stylesheet" href="'.asset('css/kaba-admin.css').'">',
+                fn (): string => '<link rel="stylesheet" href="'.Aset::url('css/kaba-admin.css').'">',
             )
             ->discoverResources(in: app_path('Filament/Resources'), for: 'App\Filament\Resources')
             ->discoverPages(in: app_path('Filament/Pages'), for: 'App\Filament\Pages')
