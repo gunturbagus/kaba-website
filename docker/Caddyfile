@@ -7,11 +7,12 @@
 	# Halaman yang dibuat Laravel (HTML) tidak terkena aturan ini.
 
 	# Isi tidak pernah berubah untuk alamat yang sama: file bervesi (?v=..., dari Filament dan App\Support\Aset)
-	# dan font Filament (nama filenya memuat hash). Simpan setahun.
+	# dan file font .woff/.woff2 di /fonts/ (nama filenya memuat hash). Simpan setahun.
+	# File lain di /fonts/ tanpa ?v= (mis. index.css) masuk aturan 1 jam di bawah.
 	@statis_tetap {
 		file
 		path *.css *.js *.woff *.woff2 *.ttf *.svg *.png *.jpg *.jpeg *.webp *.gif *.ico
-		expression `{query.v} != "" || {path}.startsWith("/fonts/")`
+		expression `{query.v} != "" || ({path}.startsWith("/fonts/") && ({path}.endsWith(".woff") || {path}.endsWith(".woff2")))`
 	}
 	header @statis_tetap Cache-Control "public, max-age=31536000, s-maxage=31536000, immutable"
 
@@ -19,7 +20,7 @@
 	@statis_lain {
 		file
 		path *.css *.js *.woff *.woff2 *.ttf *.svg *.png *.jpg *.jpeg *.webp *.gif *.ico *.txt
-		not expression `{query.v} != "" || {path}.startsWith("/fonts/")`
+		not expression `{query.v} != "" || ({path}.startsWith("/fonts/") && ({path}.endsWith(".woff") || {path}.endsWith(".woff2")))`
 	}
 	header @statis_lain Cache-Control "public, max-age=3600, s-maxage=31536000"
 
