@@ -73,7 +73,8 @@ class AiRingkasan
                         'contents' => [['parts' => [['text' => $prompt]]]],
                     ])
                     ->throw();
-                $teks = $res->json('candidates.0.content.parts.0.text');
+                // jawaban bisa terbagi beberapa bagian
+                $teks = collect($res->json('candidates.0.content.parts'))->reject(fn (array $p) => $p['thought'] ?? false)->pluck('text')->implode('');
             }
         } catch (RequestException $e) {
             $kode = $e->response?->status();

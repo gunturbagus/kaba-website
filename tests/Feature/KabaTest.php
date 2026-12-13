@@ -4,10 +4,12 @@ namespace Tests\Feature;
 
 use App\Filament\Pages\PesananStand;
 use App\Filament\Resources\Orders\Pages\CreateOrder;
+use App\Filament\Widgets\RingkasanFeedbackAi;
 use App\Models\Product;
 use App\Models\User;
 use Filament\Actions\Testing\TestAction;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Storage;
 use Livewire\Livewire;
 use Tests\TestCase;
@@ -72,6 +74,21 @@ class KabaTest extends TestCase
             ->callAction(TestAction::make('createOption')->schemaComponent('user_id'), ['name' => 'Pak Dedi'])
             ->assertHasNoActionErrors()
             ->assertSchemaStateSet(['user_id' => User::where('name', 'Pak Dedi')->value('id')]);
+    }
+
+    public function test_ringkasan_ai_memanggil_gemini(): void
+    {
+        config(['kaba.ai.provider' => 'gemini', 'kaba.ai.gemini_key' => 'kunci-tes']);
+        Http::fake(['generativelanguage.googleapis.com/*' => Http::response(['candidates' => [['content' => ['parts' => [['text' => 'Hal yang disukai:'], ['text' => ' puding']]]]]])]);
+        $this->actingAs(User::where('role', 'admin')->first());
+
+        Livewire::test(RingkasanFeedbackAi::class)
+            ->call('ringkas')
+            ->assertSet('error', null)
+            ->assertSet('hasil', 'Hal yang disukai: puding');
+
+        Http::assertSent(fn ($r) => str_contains($r->url(), 'models/'.config('kaba.ai.gemini_model').':generateContent')
+            && $r->hasHeader('x-goog-api-key', 'kunci-tes'));
     }
 
     public function test_cron_butuh_rahasia(): void
