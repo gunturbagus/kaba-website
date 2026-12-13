@@ -20,7 +20,7 @@
             <label class="au-ingat"><input type="checkbox" name="ingat" value="1"> Ingat saya</label>
             <button class="btn pri lg" type="submit">Masuk</button>
             <p class="au-pindah">Belum punya akun? <a href="{{ route('register') }}">Daftar sebagai pelanggan</a></p>
-            <p class="kecil muted">Admin juga masuk lewat halaman ini.</p>
+            <p class="kecil muted">Admin masuk lewat <a href="{{ url('/admin/login') }}">halaman admin</a>.</p>
         </form>
         @include('auth._samping')
     </div>

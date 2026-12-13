@@ -20,15 +20,17 @@ class AuthController extends Controller
             'password' => ['required'],
         ]);
 
-        if (! Auth::attempt($data, $request->boolean('ingat'))) {
-            return back()->withErrors(['email' => 'Email atau kata sandi salah.'])->onlyInput('email');
+        // Admin hanya boleh masuk lewat /admin/login, agar verifikasi dua langkah (MFA) tidak terlewati.
+        if (! Auth::attemptWhen($data, fn (User $user): bool => ! $user->isAdmin(), $request->boolean('ingat'))) {
+            $user = Auth::getLastAttempted();
+            $pesan = $user?->isAdmin() && Auth::getProvider()->validateCredentials($user, $data)
+                ? 'Akun admin masuk lewat halaman /admin/login.'
+                : 'Email atau kata sandi salah.';
+
+            return back()->withErrors(['email' => $pesan])->onlyInput('email');
         }
 
         $request->session()->regenerate();
-
-        if (Auth::user()->isAdmin()) {
-            return redirect('/admin');
-        }
 
         return redirect()->intended(route('menu.index'))->with('ok', 'Selamat datang, '.Auth::user()->name.'.');
     }
