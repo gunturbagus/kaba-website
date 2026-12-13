@@ -51,7 +51,7 @@
             </li>
             <li>
                 <span class="no">2</span>
-                <div><h3>Buat pesanan</h3><p>Cek isi keranjang, pilih ambil atau kirim, lalu buat pesanan. Statusnya bisa dilihat di Riwayat Pesanan.</p></div>
+                <div><h3>Buat pesanan</h3><p>Cek isi keranjang, pilih ambil atau kirim, lalu buat pesanan. Pesananmu tercatat di Riwayat Pesanan.</p></div>
             </li>
             <li>
                 <span class="no">3</span>
