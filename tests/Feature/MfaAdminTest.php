@@ -32,17 +32,40 @@ class MfaAdminTest extends TestCase
 
     public function test_admin_ditolak_di_halaman_masuk_pelanggan(): void
     {
-        $this->from('/masuk')
-            ->post('/masuk', ['email' => 'admin@kaba.id', 'password' => 'admin123', 'ingat' => '1'])
-            ->assertRedirect('/masuk')
-            ->assertSessionHasErrors(['email' => 'Akun admin masuk lewat halaman /admin/login.']);
+        $pesan = 'Email atau kata sandi salah. Admin masuk lewat halaman /admin/login.';
+
+        // Admin dengan kata sandi benar, admin dengan kata sandi salah, dan email yang tidak ada
+        // mendapat pesan yang sama, sehingga tidak terlihat akun mana yang admin.
+        foreach ([
+            ['email' => 'admin@kaba.id', 'password' => 'admin123', 'ingat' => '1'],
+            ['email' => 'admin@kaba.id', 'password' => 'salah'],
+            ['email' => 'tidak-ada@contoh.id', 'password' => 'admin123'],
+        ] as $isian) {
+            $this->from('/masuk')
+                ->post('/masuk', $isian)
+                ->assertRedirect('/masuk')
+                ->assertSessionHasErrors(['email' => $pesan]);
+            $this->assertGuest();
+        }
+    }
+
+    public function test_percobaan_masuk_ke_sebelas_dalam_semenit_ditolak(): void
+    {
+        for ($i = 1; $i <= 10; $i++) {
+            $this->from('/masuk')
+                ->post('/masuk', ['email' => 'budi@contoh.id', 'password' => 'salah'])
+                ->assertRedirect('/masuk');
+        }
+
+        // Kata sandi benar pun ditolak sampai batasnya habis.
+        $this->post('/masuk', ['email' => 'budi@contoh.id', 'password' => 'budi123'])
+            ->assertTooManyRequests();
         $this->assertGuest();
 
-        // Kata sandi salah tetap mendapat pesan umum, tanpa membocorkan bahwa akun itu admin.
-        $this->from('/masuk')
-            ->post('/masuk', ['email' => 'admin@kaba.id', 'password' => 'salah'])
-            ->assertSessionHasErrors(['email' => 'Email atau kata sandi salah.']);
-        $this->assertGuest();
+        $this->travel(61)->seconds();
+        $this->post('/masuk', ['email' => 'budi@contoh.id', 'password' => 'budi123'])
+            ->assertRedirect(route('menu.index'));
+        $this->assertAuthenticated();
     }
 
     public function test_pelanggan_tetap_masuk_lewat_halaman_masuk(): void
