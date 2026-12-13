@@ -41,7 +41,7 @@ class BusinessGalleryResource extends Resource
             Section::make()
                 ->columnSpanFull()
                 ->schema([
-                    FileUpload::make('foto_url')->label('Foto')->image()->disk('public')->directory('galeri')->required(),
+                    FileUpload::make('foto_url')->fetchFileInformation(false)->label('Foto')->image()->disk('public')->directory('galeri')->required(),
                     TextInput::make('caption')->label('Keterangan'),
                     TextInput::make('urutan')->numeric()->minValue(1)->default(fn () => BusinessGallery::max('urutan') + 1)->required(),
                 ]),
@@ -54,7 +54,7 @@ class BusinessGalleryResource extends Resource
             ->defaultSort('urutan')
             ->reorderable('urutan')
             ->columns([
-                ImageColumn::make('foto_url')->label('Foto')->disk('public')->square(),
+                ImageColumn::make('foto_url')->checkFileExistence(false)->label('Foto')->disk('public')->square(),
                 TextColumn::make('caption')->label('Keterangan'),
                 TextColumn::make('urutan')->label('#'),
             ])
