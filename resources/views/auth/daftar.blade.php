@@ -1,20 +1,36 @@
 @extends('layouts.kaba')
 @section('title', 'Daftar')
 
+@push('head')
+<link rel="stylesheet" href="{{ asset('css/auth.css') }}">
+@endpush
+
 @section('content')
-<div class="wrap">
-    <section class="blk" style="display:grid;place-items:center">
-        <form class="card stack" method="POST" action="{{ route('register') }}" style="width:100%;max-width:440px">
+<div class="wrap au-halaman">
+    <div class="au-tata">
+        <form class="au-form" method="POST" action="{{ route('register') }}">
             @csrf
-            <h2>Daftar akun pelanggan</h2>
-            <label class="f">Nama lengkap<input name="name" id="name" value="{{ old('name') }}" required></label>
-            <label class="f">Email<input name="email" id="email" type="email" value="{{ old('email') }}" required></label>
-            <label class="f">Nomor WhatsApp<input name="no_wa" id="no_wa" value="{{ old('no_wa') }}" required inputmode="tel" placeholder="08xx"></label>
-            <label class="f">Kata sandi (min. 6 karakter)<input name="password" id="password" type="password" minlength="6" required></label>
-            <label class="f">Ulangi kata sandi<input name="password_confirmation" id="password_confirmation" type="password" minlength="6" required></label>
-            <button class="btn pri" type="submit">Daftar &amp; masuk</button>
-            <p class="small muted">Sudah punya akun? <a href="{{ route('login') }}">Masuk</a></p>
+            <h1>Buat akun</h1>
+            <p class="muted">Cukup sekali, lalu kamu bisa langsung memesan.</p>
+            <div class="au-isian">
+                <label for="name">Nama lengkap</label>
+                <input name="name" id="name" value="{{ old('name') }}" required autocomplete="name" @error('name') aria-invalid="true" @enderror>
+            </div>
+            <div class="au-isian">
+                <label for="email">Email</label>
+                <input name="email" id="email" type="email" value="{{ old('email') }}" required autocomplete="email" @error('email') aria-invalid="true" @enderror>
+            </div>
+            <div class="au-isian">
+                <label for="no_wa">Nomor WhatsApp</label>
+                <input name="no_wa" id="no_wa" value="{{ old('no_wa') }}" required inputmode="tel" autocomplete="tel" placeholder="Contoh: 081234567890" aria-describedby="wa-bantuan" @error('no_wa') aria-invalid="true" @enderror>
+                <span class="bantuan" id="wa-bantuan">Dipakai untuk menghubungimu soal pesanan.</span>
+            </div>
+            @include('auth._sandi', ['id' => 'password', 'label' => 'Kata sandi', 'auto' => 'new-password', 'min' => 6, 'bantuan' => 'Minimal 6 karakter.'])
+            @include('auth._sandi', ['id' => 'password_confirmation', 'label' => 'Ulangi kata sandi', 'auto' => 'new-password', 'min' => 6])
+            <button class="btn pri lg" type="submit">Daftar dan masuk</button>
+            <p class="au-pindah">Sudah punya akun? <a href="{{ route('login') }}">Masuk</a></p>
         </form>
-    </section>
+        @include('auth._samping')
+    </div>
 </div>
 @endsection

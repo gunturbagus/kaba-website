@@ -11,8 +11,9 @@
     <title>@hasSection('title')@yield('title') · @endif{{ $profilFooter->nama_usaha }}</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Gabarito:wght@600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="{{ asset('css/kaba.css') }}">
+    @stack('head')
 </head>
 <body>
 <header class="top">
@@ -78,7 +79,8 @@
     document.querySelectorAll('[data-step]').forEach(function (b) {
         b.addEventListener('click', function () {
             var i = document.getElementById(b.dataset.target);
-            i.value = Math.max(1, Math.min(99, (parseInt(i.value, 10) || 1) + parseInt(b.dataset.step, 10)));
+            var min = i.min === '' ? 1 : Number(i.min), max = Number(i.max) || 99;
+            i.value = Math.max(min, Math.min(max, (parseInt(i.value, 10) || 0) + parseInt(b.dataset.step, 10)));
         });
     });
 </script>

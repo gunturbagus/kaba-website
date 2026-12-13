@@ -1,0 +1,29 @@
+/* Masuk dan daftar. */
+.au-halaman{padding-top:44px;padding-bottom:72px}
+.au-tata{display:grid;grid-template-columns:minmax(0,460px) minmax(0,400px);gap:48px;justify-content:center;align-items:start}
+.au-form{display:grid;gap:16px;animation:naik .6s cubic-bezier(.2,.7,.2,1) both}
+.au-form h1{font-size:clamp(32px,4.4vw,44px);font-weight:800;letter-spacing:-.02em}
+.au-form > p.muted:first-of-type{margin-top:-8px}
+.au-isian{display:grid;gap:6px}
+.au-isian label{font-weight:700;font-size:14.5px}
+.au-isian input{padding:13px 16px;font-size:16px;border-width:1.5px;border-radius:14px}
+.au-isian input[aria-invalid=true]{border-color:var(--bad)}
+.au-isian .bantuan{font-size:13.5px;color:var(--muted)}
+.au-sandi{position:relative}
+.au-sandi input{padding-right:84px}
+.au-sandi button{position:absolute;right:6px;top:50%;transform:translateY(-50%);min-width:68px;padding:8px 10px;border:0;border-radius:10px;background:var(--brand-soft);color:var(--brand);font:700 13.5px/1 var(--body);cursor:pointer}
+.au-ingat{display:flex;gap:8px;align-items:center;font-size:15px}
+.au-ingat input{width:18px;height:18px}
+.au-form .btn.lg{width:100%}
+.au-pindah a{font-weight:700}
+.au-samping{padding:32px;border-radius:26px;background:var(--brand);color:#fff;animation:naik .6s .12s cubic-bezier(.2,.7,.2,1) both}
+.au-samping h2{font-size:24px;font-weight:800;line-height:1.25}
+.au-samping ul{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:14px}
+.au-samping li{position:relative;padding-left:26px;font-size:16.5px}
+.au-samping li::before{content:"";position:absolute;left:0;top:.5em;width:10px;height:10px;border-radius:50%;background:var(--tag)}
+
+@media (max-width:860px){
+  .au-tata{grid-template-columns:minmax(0,460px);gap:32px}
+  .au-samping{padding:24px 22px;border-radius:22px}
+}
+@media (prefers-reduced-motion:reduce){.au-form,.au-samping{animation:none}}

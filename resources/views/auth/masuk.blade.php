@@ -1,18 +1,28 @@
 @extends('layouts.kaba')
 @section('title', 'Masuk')
 
+@push('head')
+<link rel="stylesheet" href="{{ asset('css/auth.css') }}">
+@endpush
+
 @section('content')
-<div class="wrap">
-    <section class="blk" style="display:grid;place-items:center">
-        <form class="card stack" method="POST" action="{{ route('login') }}" style="width:100%;max-width:440px">
+<div class="wrap au-halaman">
+    <div class="au-tata">
+        <form class="au-form" method="POST" action="{{ route('login') }}">
             @csrf
-            <h2>Masuk</h2>
-            <label class="f">Email<input name="email" id="email" type="email" value="{{ old('email') }}" required autocomplete="email"></label>
-            <label class="f">Kata sandi<input name="password" id="password" type="password" required autocomplete="current-password"></label>
-            <label class="row" style="gap:6px;font-size:14px"><input type="checkbox" name="ingat" value="1"> Ingat saya</label>
-            <button class="btn pri" type="submit">Masuk</button>
-            <p class="small muted">Belum punya akun? <a href="{{ route('register') }}">Daftar sebagai pelanggan</a>. Admin juga bisa masuk lewat halaman ini.</p>
+            <h1>Masuk</h1>
+            <p class="muted">Selamat datang kembali.</p>
+            <div class="au-isian">
+                <label for="email">Email</label>
+                <input name="email" id="email" type="email" value="{{ old('email') }}" required autocomplete="email" @error('email') aria-invalid="true" @enderror>
+            </div>
+            @include('auth._sandi', ['id' => 'password', 'label' => 'Kata sandi', 'auto' => 'current-password'])
+            <label class="au-ingat"><input type="checkbox" name="ingat" value="1"> Ingat saya</label>
+            <button class="btn pri lg" type="submit">Masuk</button>
+            <p class="au-pindah">Belum punya akun? <a href="{{ route('register') }}">Daftar sebagai pelanggan</a></p>
+            <p class="kecil muted">Admin juga masuk lewat halaman ini.</p>
         </form>
-    </section>
+        @include('auth._samping')
+    </div>
 </div>
 @endsection
