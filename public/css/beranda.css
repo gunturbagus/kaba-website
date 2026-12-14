@@ -25,11 +25,18 @@
 @keyframes muncul{from{opacity:0;transform:rotate(-12deg) scale(.6)}to{opacity:1;transform:rotate(-4deg) scale(1)}}
 
 /* cara pesan */
-.langkah{list-style:none;margin:26px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
-.langkah li{display:flex;gap:16px;align-items:flex-start}
-.langkah .no{flex:none;display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:var(--brand);color:#fff;font:800 20px/1 var(--display)}
-.langkah h3{font-size:19px;margin-bottom:4px}
+.langkah{list-style:none;margin:26px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;align-items:stretch}
+.langkah li{position:relative;display:flex;flex-direction:column;gap:16px;padding:22px 22px 24px;background:var(--surface);border:1px solid var(--line);border-radius:18px;transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease}
+.langkah li:hover{transform:translateY(-4px);border-color:var(--brand);box-shadow:0 12px 26px rgba(15,107,69,.1)}
+.langkah-atas{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.langkah .no{flex:none;display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:var(--brand);color:#fff;font:800 20px/1 var(--display);box-shadow:0 0 0 6px var(--brand-soft)}
+.langkah-ikon{flex:none;display:grid;place-items:center;width:42px;height:42px;border-radius:12px;background:var(--brand-soft);color:var(--brand);transition:background-color .2s ease,color .2s ease}
+.langkah li:hover .langkah-ikon{background:var(--brand);color:#fff}
+.langkah h3{font-size:19px;margin-bottom:6px}
 .langkah p{color:var(--muted)}
+@media (min-width:901px){
+  .langkah li:not(:last-child)::after{content:"";position:absolute;left:100%;top:43px;width:24px;border-top:2px dashed color-mix(in srgb,var(--brand) 35%,transparent);pointer-events:none}
+}
 
 /* menu */
 .papan{display:grid;grid-template-columns:1.05fr 1fr;gap:28px;align-items:stretch}
@@ -73,7 +80,7 @@
   .pembuka-foto{max-width:420px}
   .pembuka-foto img{aspect-ratio:4/3.4}
   .stiker{left:10px}
-  .langkah{grid-template-columns:1fr;gap:20px}
+  .langkah{grid-template-columns:1fr;gap:16px}
   .ulasan,.tentang{gap:32px}
 }
 @media (max-width:520px){
@@ -121,5 +128,6 @@
 @media (prefers-reduced-motion:reduce){
   .pembuka-teks>*,.pembuka-foto img,.stiker{animation:none}
   .rv,.langkah li.rv .no{opacity:1;transform:none;transition:none}
-  .btn:hover,.item:hover,.tiket:hover,.unggulan:hover .harga,.item:hover .harga,.unggulan:hover .im img,.item:hover .im img{transform:none}
+  .btn:hover,.item:hover,.tiket:hover,.langkah li:hover,.unggulan:hover .harga,.item:hover .harga,.unggulan:hover .im img,.item:hover .im img{transform:none}
+  .langkah li,.langkah-ikon{transition:none}
 }

@@ -46,15 +46,30 @@
         <h2 id="cara-pesan">Cara pesan</h2>
         <ol class="langkah">
             <li>
-                <span class="no">1</span>
+                <div class="langkah-atas">
+                    <span class="no">1</span>
+                    <span class="langkah-ikon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l-1 13H7L6 7Z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>
+                    </span>
+                </div>
                 <div><h3>Pilih menu</h3><p>Pilih menu yang kamu mau dan masukkan ke keranjang. Untuk memesan, kamu perlu akun. Daftarnya sebentar.</p></div>
             </li>
             <li>
-                <span class="no">2</span>
+                <div class="langkah-atas">
+                    <span class="no">2</span>
+                    <span class="langkah-ikon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 9h6M9 13h6M9 17h4"/></svg>
+                    </span>
+                </div>
                 <div><h3>Buat pesanan</h3><p>Cek isi keranjang, pilih ambil atau kirim, lalu buat pesanan. Pesananmu tercatat di Riwayat Pesanan.</p></div>
             </li>
             <li>
-                <span class="no">3</span>
+                <div class="langkah-atas">
+                    <span class="no">3</span>
+                    <span class="langkah-ikon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h18l-1.5 11h-15L3 9Z"/><path d="M3 9l2-5h14l2 5"/><path d="M9 20v-6h6v6"/></svg>
+                    </span>
+                </div>
                 <div><h3>Ambil atau terima</h3><p>Ambil di stand pada hari Minggu dan bayar di sana, atau minta dikirim untuk menu yang bisa dikirim.</p></div>
             </li>
         </ol>
