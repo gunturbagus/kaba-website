@@ -58,6 +58,7 @@ Lakukan hanya setelah hasil di staging sudah dicek.
 - Tes gagal: klik **Details**, perbaiki di branch kamu, lalu push lagi. PR tidak bisa di-merge selama tes merah.
 - Job `migrasi` merah: migration gagal atau secret database kosong. Production tidak diperbarui sampai ini hijau.
 - Vercel gagal atau meminta otorisasi: kirim tautan Pull Request ke pemilik repo.
+- Fitur yang sudah tayang ternyata rusak: lihat [panduan rollback](docs/ROLLBACK.md).
 
 ## Aturan
 
@@ -65,6 +66,7 @@ Lakukan hanya setelah hasil di staging sudah dicek.
 - Satu branch untuk satu tugas. Awali pesan commit dengan `feat:`, `fix:`, `docs:`, atau `test:`.
 - Ubah struktur database hanya lewat migration **baru**. Jangan `migrate:fresh` ke database online.
 - Jangan pernah commit `.env` atau kata sandi. Repo ini publik.
+- CSS/JS baru di `public/` dipanggil dengan `\App\Support\Aset::url('css/nama.css')`, bukan `asset(...)`. File itu disimpan browser selama setahun, dan versinya (`?v=`) yang membuat perubahan langsung tampil.
 
 ## Khusus pemilik repo
 

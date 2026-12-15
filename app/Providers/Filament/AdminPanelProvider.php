@@ -2,6 +2,8 @@
 
 namespace App\Providers\Filament;
 
+use App\Support\Aset;
+use Filament\Auth\MultiFactor\App\AppAuthentication;
 use Filament\Http\Middleware\Authenticate;
 use Filament\Http\Middleware\AuthenticateSession;
 use Filament\Http\Middleware\DisableBladeIconComponents;
@@ -9,8 +11,8 @@ use Filament\Http\Middleware\DispatchServingFilamentEvent;
 use Filament\Pages\Dashboard;
 use Filament\Panel;
 use Filament\PanelProvider;
-use Filament\Widgets\AccountWidget;
 use Filament\View\PanelsRenderHook;
+use Filament\Widgets\AccountWidget;
 use Illuminate\Cookie\Middleware\AddQueuedCookiesToResponse;
 use Illuminate\Cookie\Middleware\EncryptCookies;
 use Illuminate\Foundation\Http\Middleware\PreventRequestForgery;
@@ -27,6 +29,14 @@ class AdminPanelProvider extends PanelProvider
             ->id('admin')
             ->path('admin')
             ->login()
+            ->profile(isSimple: false)
+            // Admin wajib verifikasi dua langkah: aplikasi authenticator, dengan kode cadangan.
+            // Admin yang belum memasangnya diarahkan ke halaman pemasangan sebelum bisa membuka panel.
+            ->multiFactorAuthentication([
+                AppAuthentication::make()
+                    ->brandName('KABA')
+                    ->recoverable(),
+            ], isRequired: true)
             ->brandName('kaba')
             ->colors(['primary' => [
                 50 => '#f1f7f3',
@@ -46,7 +56,7 @@ class AdminPanelProvider extends PanelProvider
             ->topNavigation()
             ->renderHook(
                 PanelsRenderHook::HEAD_END,
-                fn (): string => '<link rel="stylesheet" href="'.asset('css/kaba-admin.css').'">',
+                fn (): string => '<link rel="stylesheet" href="'.Aset::url('css/kaba-admin.css').'">',
             )
             ->discoverResources(in: app_path('Filament/Resources'), for: 'App\Filament\Resources')
             ->discoverPages(in: app_path('Filament/Pages'), for: 'App\Filament\Pages')

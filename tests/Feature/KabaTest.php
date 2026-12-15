@@ -46,7 +46,7 @@ class KabaTest extends TestCase
 
     public function test_halaman_admin(): void
     {
-        $admin = User::where('role', 'admin')->first();
+        $admin = $this->adminDenganMfa();
 
         foreach (['', '/pesanan-stand', '/rekapitulasi', '/orders', '/products', '/subscriptions', '/events', '/feedbacks/feedback'] as $url) {
             $this->actingAs($admin)->get('/admin'.$url)->assertOk();
@@ -55,7 +55,7 @@ class KabaTest extends TestCase
 
     public function test_admin_mencatat_pembeli_tanpa_akun(): void
     {
-        $this->actingAs(User::where('role', 'admin')->first());
+        $this->actingAs($this->adminDenganMfa());
         $produk = Product::aktif()->first();
 
         Livewire::test(PesananStand::class)
@@ -80,7 +80,7 @@ class KabaTest extends TestCase
     {
         config(['kaba.ai.provider' => 'gemini', 'kaba.ai.gemini_key' => 'kunci-tes']);
         Http::fake(['generativelanguage.googleapis.com/*' => Http::response(['candidates' => [['content' => ['parts' => [['text' => 'Hal yang disukai:'], ['text' => ' puding']]]]]])]);
-        $this->actingAs(User::where('role', 'admin')->first());
+        $this->actingAs($this->adminDenganMfa());
 
         Livewire::test(RingkasanFeedbackAi::class)
             ->call('ringkas')

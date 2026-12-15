@@ -2,7 +2,7 @@
 @section('title', 'Langganan')
 
 @push('head')
-<link rel="stylesheet" href="{{ asset('css/langganan.css') }}">
+<link rel="stylesheet" href="{{ \App\Support\Aset::url('css/langganan.css') }}">
 @endpush
 
 @php

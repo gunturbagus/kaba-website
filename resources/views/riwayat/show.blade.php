@@ -2,7 +2,7 @@
 @section('title', 'Pesanan '.$o->nomor())
 
 @push('head')
-<link rel="stylesheet" href="{{ asset('css/riwayat.css') }}">
+<link rel="stylesheet" href="{{ \App\Support\Aset::url('css/riwayat.css') }}">
 @endpush
 
 @php

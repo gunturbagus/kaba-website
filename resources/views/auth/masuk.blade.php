@@ -2,7 +2,7 @@
 @section('title', 'Masuk')
 
 @push('head')
-<link rel="stylesheet" href="{{ asset('css/auth.css') }}">
+<link rel="stylesheet" href="{{ \App\Support\Aset::url('css/auth.css') }}">
 @endpush
 
 @section('content')
@@ -20,7 +20,7 @@
             <label class="au-ingat"><input type="checkbox" name="ingat" value="1"> Ingat saya</label>
             <button class="btn pri lg" type="submit">Masuk</button>
             <p class="au-pindah">Belum punya akun? <a href="{{ route('register') }}">Daftar sebagai pelanggan</a></p>
-            <p class="kecil muted">Admin juga masuk lewat halaman ini.</p>
+            <p class="kecil muted">Admin masuk lewat <a href="{{ url('/admin/login') }}">halaman admin</a>.</p>
         </form>
         @include('auth._samping')
     </div>
